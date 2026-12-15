@@ -41,6 +41,17 @@ for command_name in brew uv docker deno helm pip3 bun go gopls rustup cargo time
 done
 '
 
+# pnpm 12 refuses every global command while its global bin directory is off
+# PATH, so the scheduled pnpmglobals plugin failed with
+# ERR_PNPM_GLOBAL_BIN_DIR_NOT_IN_PATH on 2026-12-15.
+# shellcheck disable=SC2016 # This literal shell is the launchd environment contract.
+if ! env -i HOME=/Users/cristiandeluxe PATH="$LAUNCHD_PATH" /bin/bash -c '
+    ! command -v pnpm >/dev/null || pnpm bin --global >/dev/null 2>&1
+'; then
+    echo "RED launchd environment: pnpm's global bin directory is not on the launchd PATH"
+    exit 1
+fi
+
 FIXTURE_DIR=$(runner_fixture_create "$ROOT_DIR" "launchd-environment")
 STATE_DIR="$FIXTURE_DIR/state"
 mkdir -p "$STATE_DIR"
