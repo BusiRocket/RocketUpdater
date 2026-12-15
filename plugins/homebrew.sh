@@ -248,6 +248,10 @@ update_homebrew() {
             echo_note "formula $item is pinned and stays at its version; brew unpin $item to upgrade it"
             continue
         fi
+        if formula_requires_linux "$item"; then
+            echo_warning "formula $item now requires Linux and stays at its installed version; replace or uninstall it"
+            continue
+        fi
         echo_info "Homebrew: Upgrading formula $item..."
         if [ "$item" = node ]; then
             if ! run_node_formula_upgrade; then

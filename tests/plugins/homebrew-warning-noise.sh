@@ -46,6 +46,7 @@ PATH="$FIXTURE_DIR/bin:/usr/bin:/bin" PLUGIN_TEST_STATE="$STATE_DIR" /bin/bash -
     source "'"$ROOT_DIR"'/lib/echo_note.sh"
     source "'"$ROOT_DIR"'/lib/echo_change.sh"
     source "'"$ROOT_DIR"'/lib/command_exists.sh"
+    source "'"$ROOT_DIR"'/lib/formula_requires_linux.sh"
     source "'"$ROOT_DIR"'/plugins/homebrew.sh"
     update_homebrew
 ' >"$STATE_DIR/output" 2>&1

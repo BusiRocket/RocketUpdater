@@ -57,6 +57,8 @@ source "$ROOT_DIR/lib/snapshot_global_npm_packages.sh" || exit 78
 source "$ROOT_DIR/lib/compare_global_npm_snapshots.sh" || exit 78
 # shellcheck source=../lib/list_formula_npm_packages.sh
 source "$ROOT_DIR/lib/list_formula_npm_packages.sh" || exit 78
+# shellcheck source=../lib/formula_requires_linux.sh
+source "$ROOT_DIR/lib/formula_requires_linux.sh" || exit 78
 # shellcheck source=../lib/exclude_npm_snapshot_packages.sh
 source "$ROOT_DIR/lib/exclude_npm_snapshot_packages.sh" || exit 78
 # shellcheck source=../lib/npm_script_allowed.sh

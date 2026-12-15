@@ -77,6 +77,7 @@ run_plugin() {
         source "'"$ROOT_DIR"'/lib/echo_note.sh"
         source "'"$ROOT_DIR"'/lib/echo_change.sh"
         source "'"$ROOT_DIR"'/lib/command_exists.sh"
+        source "'"$ROOT_DIR"'/lib/formula_requires_linux.sh"
         source "'"$ROOT_DIR"'/plugins/homebrew.sh"
         update_homebrew
     ' >"$STATE_DIR/output-$label" 2>&1
