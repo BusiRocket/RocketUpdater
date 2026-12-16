@@ -9,6 +9,7 @@
   "notes": [
     "`~/Library/Application Support` on 2026-09-19. Decision: confirm both",
     "applications and local agents are stopped and accept the reprovisioning cost",
-    "before removing any bundle."
+    "before removing any bundle.",
+    "Finding from the unattended run of 2026-11-11, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: `./scripts/format.sh --check` fails on `main` since `dc897d2`: the formatter would rewrite the double-quoted `\\$HOME` message at `tests/plugins/yarn-project-directory.sh:50` into single quotes. Next step: run `./scripts/format.sh` on that file and confirm the test still prints the same text. On 2026-10-31 the MacBook measured 14 GiB and 12 GiB, each mostly an 11 GiB `vm_bundles/claudevm.bundle` (Cowork VM). The personal one was refreshed 2026-09-17, the Favish one had been idle since 2026-07-21, and the disk was 98% full. Choose one: remove neither, remove only `Claude-favish/vm_bundles/claudevm.bundle` (~11 GiB, sent to the Trash), or remove both (~22 GiB). - 2026-11-11 read-only check on the Mac mini, where this run executed: there is no `Claude-favish` folder. `Claude` is 12 GiB, 10 GiB of it the VM bundle (last written 2026-09-03). The data volume has 210 GiB free (89% used), so the mini has no disk pressure and nothing needs reclaiming there."
   ]
 }
