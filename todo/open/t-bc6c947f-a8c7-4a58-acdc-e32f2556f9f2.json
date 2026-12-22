@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-bc6c947f-a8c7-4a58-acdc-e32f2556f9f2",
+  "title": "Stop the pnpm store prune from blocking every pnpm command on the Mac",
+  "state": "pending",
+  "category": "plugins",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-22",
+  "notes": [
+    "2026-12-22: plugins/pnpmstore.sh ran 'pnpm store prune' from 03:27:56 until about 03:32 (pid 49344). It holds a flock on /private/tmp/pnpm-store-operation-locks-501/all-stores.lock, and 'pnpm exec' and 'pnpm dupes' in two other repositories waited on it with no output: a commit hook that takes 0.6 s took over 3 minutes, and a pre-push gate stopped. The plugin's guard only skips when a pnpm install is already running; it does not cover other pnpm commands.",
+    "Smallest next step: skip the prune when any other pnpm process is running, and prune weekly instead of nightly, because commands that start during the prune still wait."
+  ],
+  "done_when": [
+    "The nightly run does not start a prune while another pnpm command is active, and a test covers the skip."
+  ]
+}
