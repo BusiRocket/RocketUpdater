@@ -241,6 +241,13 @@ update_homebrew() {
         return 1
     fi
 
+    # Node goes first, with the libraries it needs: upgrading one of those on
+    # its own can remove the version node is linked to and leave it unable to
+    # start (simdjson on 2026-12-22).
+    if printf '%s\n' "$outdated_formulae" | grep -qxF node; then
+        outdated_formulae=$(printf 'node\n%s\n' "$(printf '%s\n' "$outdated_formulae" | grep -vxF node)")
+    fi
+
     # Upgrade one item at a time so one broken formula or cask cannot mask or
     # abort the rest, and never retry a deterministic upgrade failure.
     #

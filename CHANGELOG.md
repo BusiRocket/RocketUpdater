@@ -96,6 +96,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The `homebrew` plugin upgrades node before the other formulae, so upgrading
+  one of its libraries on its own no longer leaves node unable to start.
+
 - A node that cannot start no longer blocks its own upgrade. When an earlier
   dependency upgrade breaks node, the `homebrew` plugin upgrades node without
   the global npm comparison and fails only if npm still cannot start.
