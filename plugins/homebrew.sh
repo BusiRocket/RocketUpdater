@@ -49,6 +49,19 @@ run_node_formula_upgrade() {
         return $?
     fi
 
+    # A dependency upgraded earlier in the run can leave node unable to start
+    # (simdjson on 2026-12-22). npm cannot list anything then, and this upgrade
+    # is the repair, so it runs without the comparison.
+    if ! npm root -g >/dev/null 2>&1; then
+        echo_warning "npm cannot start; upgrading node without comparing the global npm packages"
+        run_brew_step "Upgrade of formula node" 1 brew upgrade --formula node || return 1
+        if ! npm root -g >/dev/null 2>&1; then
+            echo_error "npm still cannot start after upgrading node"
+            return 1
+        fi
+        return 0
+    fi
+
     local before_snapshot
     local after_snapshot
     local upgrade_status

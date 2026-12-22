@@ -96,6 +96,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A node that cannot start no longer blocks its own upgrade. When an earlier
+  dependency upgrade breaks node, the `homebrew` plugin upgrades node without
+  the global npm comparison and fails only if npm still cannot start.
+
 - nvm: a major already on its newest release no longer fails the plugin.
   `nvm install --reinstall-packages-from` refuses a release that is already
   installed, so every run ended "Failed: nodeversions"; the newest release is
