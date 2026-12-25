@@ -19,7 +19,7 @@ run_plugin_compact() {
 
     {
         emit_ui_ticks "$status_file" &
-        ROCKETUPDATER_UI=compact /opt/homebrew/bin/timeout --kill-after=30s "$timeout_seconds" \
+        ROCKETUPDATER_UI=compact /opt/homebrew/bin/gtimeout --kill-after=30s "$timeout_seconds" \
             /bin/bash "$root_dir/scripts/run-plugin.sh" "$plugin_file" "$plugin_function" \
             </dev/null 2>&1
         printf '%s\n' "$?" >"$status_file"

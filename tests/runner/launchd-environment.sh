@@ -36,7 +36,7 @@ if ! /usr/libexec/PlistBuddy -c 'Print :ProgramArguments' "$PLIST_SOURCE" |
 fi
 # shellcheck disable=SC2016 # This literal shell is the launchd environment contract.
 env -i HOME=/Users/cristiandeluxe PATH="$LAUNCHD_PATH" /bin/bash -c '
-for command_name in brew uv docker deno helm pip3 bun go gopls rustup cargo timeout softwareupdate lockf; do
+for command_name in brew uv docker deno helm pip3 bun go gopls rustup cargo gtimeout softwareupdate lockf; do
     command -v "$command_name" >/dev/null || exit 1
 done
 '

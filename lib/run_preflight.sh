@@ -8,9 +8,11 @@ run_preflight() {
     local failure_reasons=""
     local degraded_reasons=""
 
+    # gtimeout, not timeout: Homebrew's coreutils links an unprefixed name only
+    # when macOS lacks that command, and macOS 27.3.1 ships /usr/bin/timeout.
     local binaries_status=ok
     local required_binary
-    for required_binary in /bin/bash /usr/bin/lockf /opt/homebrew/bin/timeout \
+    for required_binary in /bin/bash /usr/bin/lockf /opt/homebrew/bin/gtimeout \
         /usr/bin/caffeinate /usr/sbin/softwareupdate /usr/bin/perl; do
         if [ ! -x "$required_binary" ]; then
             binaries_status=missing
@@ -105,7 +107,7 @@ run_preflight() {
             # first one - likeliest exactly when the machine is saturated - the
             # truncated output must not be read as "plenty of idle available".
             local cpu_sample
-            if cpu_sample=$(/opt/homebrew/bin/timeout --kill-after=5s 20s \
+            if cpu_sample=$(/opt/homebrew/bin/gtimeout --kill-after=5s 20s \
                 /usr/bin/top -l 2 -n 0 2>/dev/null); then
                 cpu_idle=$(printf '%s\n' "$cpu_sample" |
                     /usr/bin/awk '/CPU usage/ { gsub("%", "", $7); idle = $7; seen++ }
@@ -184,6 +186,7 @@ run_preflight() {
     fi
 
     if [ -n "$failure_reasons" ]; then
+        echo_error "Preflight failed:$failure_reasons"
         log_event error preflight '' failed 0 "reasons:$failure_reasons"
         return 78
     fi

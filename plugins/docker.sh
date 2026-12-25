@@ -15,7 +15,7 @@ PLUGIN_SCHEDULE_ACTION=report
 # timeout that preflight already requires.
 check_docker() {
     command -v docker >/dev/null 2>&1 || return 1
-    /opt/homebrew/bin/timeout --kill-after=5s 10s docker info >/dev/null 2>&1
+    /opt/homebrew/bin/gtimeout --kill-after=5s 10s docker info >/dev/null 2>&1
 }
 
 report_docker() {

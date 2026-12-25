@@ -284,7 +284,6 @@ PREFLIGHT_STATUS=$?
 set -e
 
 if [ "$PREFLIGHT_STATUS" -eq 78 ]; then
-    echo_error "Preflight failed: invalid configuration."
     exit 78
 fi
 
@@ -555,7 +554,7 @@ run_plugin_record() {
         plugin_status=$?
     else
         echo_info "Updating $plugin_name..."
-        /opt/homebrew/bin/timeout --kill-after=30s "$plugin_timeout_seconds" \
+        /opt/homebrew/bin/gtimeout --kill-after=30s "$plugin_timeout_seconds" \
             /bin/bash "$SCRIPT_DIR/scripts/run-plugin.sh" "$plugin_file" "$plugin_function" </dev/null
         plugin_status=$?
     fi

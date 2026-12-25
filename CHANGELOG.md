@@ -96,6 +96,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The runner calls `gtimeout` instead of `timeout`. macOS 27.3.1 ships its own
+  `/usr/bin/timeout`, so Homebrew's coreutils no longer links the unprefixed
+  name and every run stopped at preflight. A failed preflight now also names
+  what failed instead of saying only "invalid configuration"
+  (`tests/runner/preflight-failure-reason.sh`).
+
 - The `homebrew` plugin upgrades node before the other formulae, so upgrading
   one of its libraries on its own no longer leaves node unable to start.
 
