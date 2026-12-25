@@ -96,6 +96,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The `msupdate` plugin skips at once when Microsoft's root helper
+  `com.microsoft.autoupdate.helper` is disabled. The install cannot finish
+  without it and used to wait out its 25 minutes
+  (`tests/plugins/msupdate.sh`).
+
 - The `androidsdk` plugin gives `sdkmanager` a Java path without spaces.
   `sdkmanager` expands it unquoted, so Android Studio's bundled Java broke its
   version check and every run printed "integer expression expected"

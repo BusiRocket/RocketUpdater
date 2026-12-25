@@ -30,7 +30,11 @@ printf 'defaults %s\n' "$*" >>"$PLUGIN_TEST_STATE/commands.log"
 [ "$1" = read ] && cat "$PLUGIN_TEST_STATE/howtocheck" 2>/dev/null
 exit 0
 EOF
-chmod +x "$ROCKETUPDATER_MSUPDATE" "$FIXTURE_DIR/bin/defaults"
+cat >"$FIXTURE_DIR/bin/launchctl" <<'EOF'
+#!/bin/bash
+printf '\t"com.microsoft.autoupdate.helper" => %s\n' "${PLUGIN_TEST_HELPER:-enabled}"
+EOF
+chmod +x "$ROCKETUPDATER_MSUPDATE" "$FIXTURE_DIR/bin/defaults" "$FIXTURE_DIR/bin/launchctl"
 
 run_case() {
     : >"$PLUGIN_TEST_STATE/commands.log"
@@ -61,6 +65,13 @@ PLUGIN_TEST_XPC=1 run_case
 if [ "$STATUS" -ne 20 ]; then
     cat "$FIXTURE_DIR/output"
     echo "RED msupdate: an XPC failure during install returned $STATUS instead of a skip"
+    exit 1
+fi
+
+PLUGIN_TEST_HELPER=disabled run_case
+if [ "$STATUS" -ne 20 ] || grep -q '^msupdate --install' "$PLUGIN_TEST_STATE/commands.log"; then
+    cat "$FIXTURE_DIR/output" "$PLUGIN_TEST_STATE/commands.log"
+    echo "RED msupdate: an install was started although the system helper is disabled ($STATUS)"
     exit 1
 fi
 

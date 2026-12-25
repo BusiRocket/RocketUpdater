@@ -41,6 +41,14 @@ update_msupdate() {
         return 20
         ;;
     esac
+    # MAU installs through this root helper. With it disabled the install only
+    # reports "Installing" until --wait runs out.
+    case $(launchctl print-disabled system 2>/dev/null) in
+    *'"com.microsoft.autoupdate.helper" => disabled'*)
+        echo_skip "Microsoft AutoUpdate cannot install: its system helper com.microsoft.autoupdate.helper is disabled"
+        return 20
+        ;;
+    esac
     # No --terminate: an app that is open keeps running and MAU finishes its
     # update the next time it is closed, instead of closing it on the owner.
     echo_info "Microsoft: Installing available updates..."
