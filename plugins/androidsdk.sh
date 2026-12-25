@@ -37,9 +37,16 @@ update_androidsdk() {
     fi
 
     echo_info "Android SDK: Updating installed packages..."
-    local update_output
-    if ! update_output=$(JAVA_HOME="$java_home" ANDROID_HOME="$sdk_root" \
-        "$sdkmanager" --update </dev/null 2>&1); then
+    # sdkmanager expands its Java path unquoted, so the space in
+    # "Android Studio.app" breaks its version check; a link has no space.
+    local link_dir
+    link_dir=$(mktemp -d) || return 1
+    ln -s "$java_home" "$link_dir/java" || return 1
+    local update_output update_status=0
+    update_output=$(JAVA_HOME="$link_dir/java" ANDROID_HOME="$sdk_root" \
+        "$sdkmanager" --update </dev/null 2>&1) || update_status=$?
+    unlink "$link_dir/java" && rmdir "$link_dir"
+    if [ "$update_status" -ne 0 ]; then
         printf '%s\n' "$update_output"
         echo_error "Android SDK update failed; if a license is pending, run: $sdkmanager --licenses"
         return 1

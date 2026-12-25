@@ -96,6 +96,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The `androidsdk` plugin gives `sdkmanager` a Java path without spaces.
+  `sdkmanager` expands it unquoted, so Android Studio's bundled Java broke its
+  version check and every run printed "integer expression expected"
+  (`tests/plugins/androidsdk-java-path.sh`).
+
 - The runner calls `gtimeout` instead of `timeout`. macOS 27.3.1 ships its own
   `/usr/bin/timeout`, so Homebrew's coreutils no longer links the unprefixed
   name and every run stopped at preflight. A failed preflight now also names

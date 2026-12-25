@@ -10,7 +10,8 @@
   "created": "2026-11-23",
   "notes": [
     "2026-11-23: uvcache timed out after 30 s on ~/.cache/uv/.lock, held by nine long-lived 'uv run' processes (atrium MCP servers, atrium serve-context, LiveSalesCoach speech server). The plugin now skips on a held lock, so the cache is never pruned while those servers run.",
-    "Smallest next step: check whether uv cache prune can run against a shared lock in a newer uv, or schedule the prune at a moment those servers are restarted; never use --force."
+    "Smallest next step: check whether uv cache prune can run against a shared lock in a newer uv, or schedule the prune at a moment those servers are restarted; never use --force.",
+    "2026-12-25: skipped again in an attended run; the cache is 13 GB. 17 atrium-mcp servers, atrium serve-context and the LiveSalesCoach speech server run under uv run. Smallest next step: start atrium-mcp from ~/p/atrium/.venv/bin/atrium-mcp instead of uv run in ~/.claude.json, ~/.claude-favish/.claude.json and ~/.codex/config.toml, and adapt the atrium doctor checks (entry_point_health.py, mcp_route_gaps.py) that expect the uv run form; then do the same for the two services."
   ],
   "done_when": [
     "A scheduled run prunes the uv cache at least once a week without --force."
