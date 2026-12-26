@@ -7,6 +7,9 @@
   "type": "bug",
   "priority": "low",
   "kind": "task",
+  "labels": [
+    "implementation"
+  ],
   "created": "2026-11-23",
   "check_on": "2026-12-28",
   "notes": [
@@ -14,7 +17,8 @@
     "Smallest next step: check whether launching the MAU agent (open -g -j the Microsoft AutoUpdate app or its LaunchAgent) before msupdate makes the XPC call answer, without opening a window.",
     "2026-12-25: cause found. launchctl print-disabled lists com.microsoft.update.agent (gui domain) and com.microsoft.autoupdate.helper (system domain) as disabled on this Mac, and the update agent is the one that provides the com.microsoft.update.xpc service msupdate calls. Who disabled them, and why, was not found. Smallest next step: the owner decides whether to re-enable both with launchctl enable, or to keep them off and set DISABLE=true in the plugin.",
     "2026-12-25: re-enabled and loaded com.microsoft.update.agent; msupdate --list now answers and finds MSau04. The install stayed at 'Installing' because the root helper com.microsoft.autoupdate.helper is still disabled, so the plugin now skips at once in that state. Smallest next step, needs the owner's password: sudo launchctl enable system/com.microsoft.autoupdate.helper && sudo launchctl bootstrap system /Library/LaunchDaemons/com.microsoft.autoupdate.helper.plist",
-    "2026-12-25: the owner enabled com.microsoft.autoupdate.helper. The update assistant started before that stayed at 'Installing' with 'Updating 0 apps in the background' until launchctl kickstart -k gui/$(id -u)/com.microsoft.update.agent. After it, AutoUpdate went from 4.85 to 4.87, and an attended plugin run reached msupdate --install, exited 0 and updated OneNote to 16.118 while the other Office apps were still installing in the background. When AutoUpdate replaces itself, the msupdate --install in progress did not return on its own in the time observed, and the next run skipped once because the assistant restarted. Smallest next step: read the next scheduled run and close this task if it reaches msupdate --install."
+    "2026-12-25: the owner enabled com.microsoft.autoupdate.helper. The update assistant started before that stayed at 'Installing' with 'Updating 0 apps in the background' until launchctl kickstart -k gui/$(id -u)/com.microsoft.update.agent. After it, AutoUpdate went from 4.85 to 4.87, and an attended plugin run reached msupdate --install, exited 0 and updated OneNote to 16.118 while the other Office apps were still installing in the background. When AutoUpdate replaces itself, the msupdate --install in progress did not return on its own in the time observed, and the next run skipped once because the assistant restarted. Smallest next step: read the next scheduled run and close this task if it reaches msupdate --install.",
+    "2026-12-26: Next check from the existing record: read the next scheduled run and close this task if it reaches msupdate --install."
   ],
   "done_when": [
     "A scheduled run reaches msupdate --install."

@@ -1,14 +1,23 @@
 {
   "tadu": 2,
   "id": "t-f1384be4-c58c-4b33-872f-179506d7bbf1",
-  "title": "Steam — 66 GiB under `steamapps/common` on 2026-09-19, six titles,",
+  "title": "Review 66 GiB of Steam installations for recoverable space",
   "state": "pending",
   "category": "waiting-on-the-owner-not-on-work",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "waiting-on-the-owner-not-on-work"
+  ],
   "notes": [
     "re-downloadable, so a UI uninstall of whichever titles the owner picks rather",
     "than an archive. The two Witcher installs alone are 32.6 GiB. Preserve",
-    "Steam.AppBundle, account state, and the remaining library."
+    "Steam.AppBundle, account state, and the remaining library.",
+    "2026-12-26: Recheck the current Steam library size and identify games with local saves before considering storage recovery.",
+    "Original summary: Steam — 66 GiB under `steamapps/common` on 2026-09-19, six titles,"
+  ],
+  "done_when": [
+    "Recheck the named host and record the measured change, including any data retained for recovery."
   ]
 }

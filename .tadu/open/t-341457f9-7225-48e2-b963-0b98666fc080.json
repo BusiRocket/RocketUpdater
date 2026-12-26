@@ -7,6 +7,9 @@
   "type": "bug",
   "priority": "normal",
   "kind": "task",
+  "labels": [
+    "implementation"
+  ],
   "created": "2026-11-23",
   "check_on": "2027-01-01",
   "notes": [
@@ -14,7 +17,8 @@
     "Smallest next step: check whether uv cache prune can run against a shared lock in a newer uv, or schedule the prune at a moment those servers are restarted; never use --force.",
     "2026-12-25: skipped again in an attended run; the cache is 13 GB. 17 atrium-mcp servers, atrium serve-context and the LiveSalesCoach speech server run under uv run. Smallest next step: start atrium-mcp from ~/p/atrium/.venv/bin/atrium-mcp instead of uv run in ~/.claude.json, ~/.claude-favish/.claude.json and ~/.codex/config.toml, and adapt the atrium doctor checks (entry_point_health.py, mcp_route_gaps.py) that expect the uv run form; then do the same for the two services.",
     "2026-12-25: the LiveSalesCoach speech service now runs without uv (livesalescoach ee74fca, live on this Mac). dotfiles 973e31d adds bin/atrium/atrium-mcp and changes the atrium wrapper so that neither leaves a uv parent; the wrapper is live, the doctor checks need no change. Still on uv run: the atrium entry in claude/mcp-servers.json, ~/.claude.json, ~/.claude-favish/.claude.json and ~/.codex/config.toml, and the serve-context process started before the change. Smallest next step, needs the owner's authorization under dotfiles/AGENTS.md: point those entries at bin/atrium/atrium-mcp on both Macs in one go, before the next configuration sync exports the old value, and restart com.cristian.atrium-context. Sessions already open keep their uv parent until they close.",
-    "2026-12-25: done on both Macs with the owner's authorization. Every Claude and Codex configuration starts Atrium through dotfiles bin/atrium/atrium-mcp (dotfiles 042b25a, wiki 2e5eb9196) and com.cristian.atrium-context runs without a uv parent; the server and the service were probed on both. Sessions opened before the change keep their uv run parent (16 on this Mac) until they close. Smallest next step: once those sessions are closed, confirm that a scheduled run prunes the cache."
+    "2026-12-25: done on both Macs with the owner's authorization. Every Claude and Codex configuration starts Atrium through dotfiles bin/atrium/atrium-mcp (dotfiles 042b25a, wiki 2e5eb9196) and com.cristian.atrium-context runs without a uv parent; the server and the service were probed on both. Sessions opened before the change keep their uv run parent (16 on this Mac) until they close. Smallest next step: once those sessions are closed, confirm that a scheduled run prunes the cache.",
+    "2026-12-26: Next check from the existing record: once those sessions are closed, confirm that a scheduled run prunes the cache."
   ],
   "done_when": [
     "A scheduled run prunes the uv cache at least once a week without --force."
